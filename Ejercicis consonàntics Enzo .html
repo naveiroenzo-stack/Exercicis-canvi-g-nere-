@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicis de Canvi de Gènere</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            display: none;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .exercise {
+            margin: 20px 0;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .exercise label {
+            font-weight: bold;
+        }
+
+        .answer {
+            margin-top: 10px;
+            padding: 5px;
+            width: 100%;
+        }
+
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .feedback {
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        .feedback span {
+            font-weight: normal;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PÀGINA D'INICI -->
+    <div id="startPage" class="page active">
+        <h1>Pàgina feta per Enzo Naveiro</h1>
+        <button class="btn" onclick="startExercises()">Començar Exercicis</button>
+    </div>
+
+    <!-- PÀGINA D'EXERCICIS -->
+    <div id="exercisePage" class="page">
+        <h1>Exercicis de Canvi de Gènere</h1>
+
+        <div class="exercise">
+            <label for="ex1">1. actor → </label>
+            <input type="text" id="ex1" class="answer">
+            <div id="feedback1" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex2">2. metge → </label>
+            <input type="text" id="ex2" class="answer">
+            <div id="feedback2" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex3">3. professor → </label>
+            <input type="text" id="ex3" class="answer">
+            <div id="feedback3" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex4">4. germà → </label>
+            <input type="text" id="ex4" class="answer">
+            <div id="feedback4" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex5">5. sogre → </label>
+            <input type="text" id="ex5" class="answer">
+            <div id="feedback5" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex6">6. emperador → </label>
+            <input type="text" id="ex6" class="answer">
+            <div id="feedback6" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex7">7. llibre → </label>
+            <input type="text" id="ex7" class="answer">
+            <div id="feedback7" class="feedback"></div>
+        </div>
+
+        <div class="exercise">
+            <label for="ex8">8. director → </label>
+            <input type="text" id="ex8" class="answer">
+            <div id="feedback8" class="feedback"></div>
+        </div>
+
+        <button class="btn" onclick="checkAnswers()">Comprovar Respostes</button>
+    </div>
+
+    <script>
+        function startExercises() {
+            document.getElementById("startPage").classList.remove("active");
+            document.getElementById("exercisePage").classList.add("active");
+        }
+
+        function checkAnswers() {
+            const answers = {
+                ex1: 'actriu',
+                ex2: 'metgessa',
+                ex3: 'professora',
+                ex4: 'germana',
+                ex5: 'sogra',
+                ex6: 'emperadriu',
+                ex7: 'llibre',
+                ex8: 'directora'
+            };
+
+            for (let i = 1; i <= 8; i++) {
+                const userAnswer = document.getElementById(`ex${i}`).value.toLowerCase().trim();
+                const correctAnswer = answers[`ex${i}`];
+
+                const feedbackEl = document.getElementById(`feedback${i}`);
+                if (userAnswer === correctAnswer) {
+                    feedbackEl.innerHTML = '✔ Correcte!';
+                    feedbackEl.className = 'feedback correct';
+                } else {
+                    feedbackEl.innerHTML = `❌ Incorrecte! La resposta correcta és: <span>${correctAnswer}</span>`;
+                    feedbackEl.className = 'feedback incorrect';
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
